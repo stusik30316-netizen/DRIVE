@@ -1,0 +1,23 @@
+.road-ride { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #5b91b7; color: #fff; user-select: none; }
+.road-ride__canvas { display: block; width: 100%; height: 100%; filter: saturate(.94) contrast(1.04); }
+.ride-topbar { position: absolute; top: 16px; right: 16px; left: 16px; display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border: 1px solid #ffffff35; border-radius: 12px; background: #101820b8; font-size: 12px; font-weight: 800; letter-spacing: .08em; backdrop-filter: blur(8px); }
+.ride-topbar a { color: #fff; text-decoration: none; }
+.speedometer { position: absolute; right: 24px; bottom: 92px; display: grid; width: 130px; height: 130px; place-content: center; border: 5px solid #d8d9d6; border-radius: 50%; background: radial-gradient(circle at 45% 38%, #263039, #0b1014 72%); box-shadow: 0 8px 35px #0008, inset 0 0 25px #000, inset 0 0 0 2px #ffffff25; text-align: center; }
+.speedometer strong { font-size: 44px; line-height: .9; font-variant-numeric: tabular-nums; }
+.speedometer span { margin-top: 5px; color: #d1d5d7; font-size: 12px; }
+.speedometer small { margin-top: 8px; color: #d54a3c; font-size: 9px; font-weight: 900; text-transform: uppercase; }
+.ride-hint { position: absolute; bottom: 20px; left: 50%; padding: 9px 14px; border-radius: 9px; background: #111820b8; font-size: 11px; transform: translateX(-50%); backdrop-filter: blur(7px); }
+.road-ride--crashed .speedometer { border-color: #d54a3c; }
+.crash-panel { position: absolute; top: 50%; left: 50%; display: flex; width: min(390px, calc(100% - 36px)); flex-direction: column; align-items: center; padding: 32px; border: 1px solid #ffffff35; border-radius: 18px; background: #10151aed; box-shadow: 0 20px 80px #000a; text-align: center; transform: translate(-50%, -50%); backdrop-filter: blur(12px); }
+.crash-panel span { color: #e46455; font-size: 11px; font-weight: 900; letter-spacing: .18em; }
+.crash-panel h1 { margin: 6px 0 10px; font-size: 48px; }
+.crash-panel p { margin-bottom: 22px; color: #cbd0d2; }
+.crash-panel button { width: 100%; background: #c74839; }
+.crash-panel a { margin-top: 15px; color: #bfc7cb; font-size: 13px; }
+
+@media (max-width: 700px) {
+  .ride-topbar { top: 7px; right: 7px; left: 7px; font-size: 9px; }
+  .speedometer { right: 10px; bottom: 78px; width: 98px; height: 98px; border-width: 3px; }
+  .speedometer strong { font-size: 34px; }
+  .ride-hint { display: none; }
+}
