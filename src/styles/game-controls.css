@@ -1,0 +1,73 @@
+.mobile-controls, .mobile-controls-hint { display: none; }
+html[data-device='mobile'] .desktop-controls { display: none; }
+html[data-device='mobile'] .mobile-controls-hint { display: inline; }
+html[data-device='mobile'] .mobile-controls { position: absolute; z-index: 12; inset: 0; display: block; pointer-events: none; touch-action: none; }
+.mobile-controls__look { position: absolute; inset: 18% 0 0 42%; pointer-events: auto; touch-action: none; }
+.mobile-controls__stick { position: absolute; left: max(22px, env(safe-area-inset-left)); bottom: max(26px, env(safe-area-inset-bottom)); width: 116px; height: 116px; border: 2px solid #ffffff4d; border-radius: 50%; background: #07100d66; box-shadow: inset 0 0 30px #0005; pointer-events: auto; touch-action: none; }
+.mobile-controls__stick i { position: absolute; left: 35px; top: 35px; width: 42px; height: 42px; border: 2px solid #ffffff8a; border-radius: 50%; background: #e9bb7cbf; box-shadow: 0 5px 18px #0008; }
+.mobile-controls__actions { position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 52px); gap: 8px; pointer-events: auto; }
+.mobile-controls__actions button { width: 52px; height: 52px; display: grid; place-content: center; padding: 0; border: 1px solid #ffffff4d; border-radius: 50%; background: #17251fe8; color: #fff; font-weight: 900; touch-action: none; }
+.mobile-controls__actions button:active { transform: scale(.9); background: #8b4936; }
+.mobile-controls__actions span { display: block; font-size: 7px; font-weight: 600; }
+.mobile-controls__actions .mobile-controls__attack { grid-column: 3; grid-row: 1 / 3; width: 64px; height: 64px; align-self: center; background: #a44f3bf2; font-size: 20px; }
+html[data-device='mobile'] .game-hud__controls { bottom: 6px; font-size: 10px; opacity: .8; }
+html[data-device='mobile'] .voice-chat { left: 150px; }
+html[data-device='mobile'] .combat-hud, html[data-device='mobile'] .task-activity-hud { bottom: 150px; }
+
+.game-settings-button { position: absolute; z-index: 16; right: 20px; top: 126px; width: 38px; height: 38px; padding: 0; border: 1px solid #ffffff35; background: #07100dc9; }
+.game-tutorial, .game-settings { position: absolute; z-index: 40; inset: 0; display: grid; place-items: center; padding: 20px; background: #06100bd9; color: #fff; backdrop-filter: blur(8px); }
+.game-tutorial__card, .game-settings__card { width: min(440px, 100%); display: grid; gap: 15px; padding: 28px; border: 1px solid #ffffff2b; border-radius: 18px; background: #0e1c17f5; box-shadow: 0 25px 80px #000a; }
+.game-tutorial__card > i { font-size: 50px; font-style: normal; }.game-tutorial__card small, .game-settings small { color: #e9bb7c; font-weight: 900; letter-spacing: 2px; }
+.game-tutorial__card h2, .game-settings h2 { font-size: 32px; }.game-tutorial__card p { min-height: 48px; color: #c4d0c8; line-height: 1.5; }
+.game-tutorial__card > div { display: flex; gap: 6px; }.game-tutorial__card > div span { flex: 1; height: 4px; background: #ffffff20; }.game-tutorial__card > div span.is-active { background: #e9bb7c; }
+.game-tutorial__card .ghost { padding: 4px; color: #aebbb3; }
+.game-settings__card header { display: flex; justify-content: space-between; align-items: center; }.game-settings__card header button { width: 38px; height: 38px; padding: 0; background: #ffffff12; }
+.game-settings__card > label { display: grid; grid-template-columns: 1fr auto; gap: 8px; color: #dce6df; font-size: 13px; }.game-settings__card input[type='range'] { grid-column: 1 / -1; width: 100%; accent-color: #d97757; }
+.game-settings__card .game-settings__check { display: flex; align-items: center; }.game-settings__check input { flex: none; width: 18px; height: 18px; accent-color: #d97757; }.game-settings__done { margin-top: 5px; }
+.game-settings__exit { border: 1px solid #d9775788; background: transparent; color: #f0a58d; }
+.mini-map { position: absolute; z-index: 7; right: 20px; top: 174px; width: 142px; padding: 8px; border: 1px solid #ffffff30; border-radius: 50%; background: #07100dc9; color: #fff; pointer-events: none; }
+.mini-map svg { display: block; width: 100%; border-radius: 50%; }.mini-map__water { fill: #397f91; }.mini-map__island { fill: #bba86e; stroke: #ead49a; stroke-width: 1.5; }.mini-map__beach { fill: #dec58b; }.mini-map__jungle { fill: #53734c; }.mini-map__volcano { fill: #4b5145; }.mini-map__cliffs { fill: #77766a; }.mini-map__camp { fill: #fff1a8; }.mini-map__target { fill: #ffd36e; stroke: #4e3918; stroke-width: .6; }.mini-map__friend { fill: #85d8e9; }.mini-map__animal { fill: #f2d783; }.mini-map__danger { fill: #ef624e; }.mini-map__player { fill: #fff; stroke: #16211b; stroke-width: .6; }
+.mini-map span { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 7px; font-weight: 900; text-shadow: 0 1px 3px #000; }
+.mini-map__fog { fill: #07100d; opacity: .82; }
+.island-weather { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; transition: background 2s; }.island-weather > span { position: absolute; right: 20px; bottom: 18px; padding: 5px 8px; border-radius: 6px; background: #07100d80; color: #dce7df; font-size: 9px; letter-spacing: 1px; }.island-weather--clear { background: linear-gradient(#ffe7a00a, transparent 35%); }.island-weather--fog { background: linear-gradient(#dce4dd88, #cdd8d066 48%, transparent 85%); }.island-weather--rain { background: repeating-linear-gradient(105deg, transparent 0 18px, #c8e2e62e 19px 21px); animation: island-rain .42s linear infinite; }
+@keyframes island-rain { to { background-position: 24px 70px; } }
+[data-reduced-effects='true'] .island-weather--rain { animation: none; }
+.boat-building { width: min(520px, 100%); display: grid; gap: 8px; padding: 14px; border: 1px solid #ffffff25; border-radius: 10px; background: #ffffff0b; }.boat-building div { display: flex; justify-content: space-between; }.boat-building progress { width: 100%; accent-color: #d69b67; }.boat-building small { color: #c7d0ca; }
+html[data-reduced-effects='true'] .damage-reaction, html[data-reduced-effects='true'] .weapon-action, html[data-reduced-effects='true'] .first-person-tool { animation: none !important; }
+html[data-device='mobile'] .mobile-controls__stick, html[data-device='mobile'] .mobile-controls__actions { transform: scale(var(--control-scale, 1)); }
+html[data-device='mobile'] .mobile-controls__stick { transform-origin: bottom left; }
+html[data-device='mobile'] .mobile-controls__actions { transform-origin: bottom right; }
+html[data-device='mobile'][data-left-handed='true'] .mobile-controls__stick { left: auto; right: max(22px, env(safe-area-inset-right)); transform-origin: bottom right; }
+html[data-device='mobile'][data-left-handed='true'] .mobile-controls__actions { right: auto; left: max(20px, env(safe-area-inset-left)); transform-origin: bottom left; }
+
+@media (max-width: 650px) { .mini-map { top: 158px; right: 12px; width: 104px; }.game-settings-button { top: 116px; right: 62px; } }
+
+.inventory-button { position: absolute; z-index: 16; right: 66px; top: 126px; width: 58px; height: 38px; padding: 0; border: 1px solid #ffffff35; background: #07100dc9; }
+.inventory-button span { color: #e9bb7c; font-size: 10px; font-weight: 900; }
+.inventory-panel, .expedition-event { position: absolute; z-index: 45; inset: 0; display: grid; place-items: center; padding: 18px; background: #06100be6; color: #fff; backdrop-filter: blur(8px); pointer-events: auto; }
+.inventory-panel__card { width: min(620px, 100%); max-height: min(720px, 92vh); overflow: auto; display: grid; gap: 16px; padding: 24px; border: 1px solid #ffffff2b; border-radius: 18px; background: #0e1c17f7; box-shadow: 0 25px 80px #000b; }
+.inventory-panel__card header { display: flex; justify-content: space-between; align-items: center; }
+.inventory-panel__card header small, .expedition-event > section > small { color: #e9bb7c; font-weight: 900; letter-spacing: 2px; }
+.inventory-panel__card header button { width: 38px; height: 38px; padding: 0; background: #ffffff12; }
+.inventory-materials { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.inventory-materials > span { display: grid; place-items: center; gap: 2px; padding: 10px 4px; border: 1px solid #ffffff1c; border-radius: 10px; background: #ffffff0a; font-size: 22px; }
+.inventory-materials strong { font-size: 15px; }.inventory-materials small { color: #aebbb3; font-size: 9px; }
+.inventory-recipes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.inventory-recipes button { min-height: 90px; display: grid; grid-template-columns: 40px 1fr auto; grid-template-rows: auto auto; gap: 2px 8px; align-items: center; text-align: left; background: #ffffff0c; border: 1px solid #ffffff20; }
+.inventory-recipes button i { grid-row: 1 / 3; font-size: 27px; font-style: normal; }.inventory-recipes button b { font-size: 13px; }.inventory-recipes button em { grid-column: 2; color: #b9c6be; font-size: 10px; font-style: normal; }
+.inventory-recipes button > small { grid-column: 3; grid-row: 1 / 3; display: grid; gap: 2px; color: #dfe8e1; }.inventory-recipes button > small span { padding: 2px 4px; border-radius: 4px; background: #0003; }.inventory-recipes .is-missing { color: #ef8c79; }
+.inventory-panel__card > p { margin: 0; color: #e9bb7c; font-size: 12px; text-align: center; }
+.expedition-event > section { width: min(440px, 100%); display: grid; gap: 13px; padding: 28px; border: 1px solid #ffffff2b; border-radius: 18px; background: #0e1c17f7; text-align: center; box-shadow: 0 25px 80px #000b; }
+.expedition-event > section > i { font-size: 48px; font-style: normal; }.expedition-event h2 { font-size: 27px; }.expedition-event p { min-height: 48px; color: #c4d0c8; line-height: 1.5; }
+.expedition-event section > div { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }.expedition-event button { background: #d97757; }
+.survival-hud { grid-template-columns: repeat(2, 1fr); width: 260px; }.survival-hud label:nth-child(3) { grid-column: 1 / -1; }
+.pickup-notification { position: absolute; z-index: 19; top: 19%; left: 50%; padding: 10px 16px; transform: translateX(-50%); border: 1px solid #f2d89a66; border-radius: 9px; background: #102018e8; color: #fff2c9; font-weight: 900; box-shadow: 0 12px 35px #0008; pointer-events: none; animation: hud-message .28s ease-out; }
+.camp-upgrades { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; border: 1px solid #ffffff20; border-radius: 10px; background: #ffffff0a; }.camp-upgrades span { color: #f0dfbd; font-size: 11px; }
+.camp-structure { position: absolute; z-index: 3; display: grid; place-items: center; font-size: clamp(32px, 6vw, 60px); filter: drop-shadow(0 8px 8px #0009); }.camp-structure small { padding: 1px 5px; border-radius: 9px; background: #152019; color: #fff; font-size: 10px; }.camp-structure--shelter { left: 3%; bottom: 18%; }.camp-structure--storage { right: 8%; bottom: 16%; }.camp-structure--signal { right: 2%; top: 8%; }
+.result-stats, .result-achievements { width: min(560px, 100%); display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 14px; padding: 12px; border: 1px solid #ffffff20; border-radius: 10px; background: #ffffff0a; }.result-stats b, .result-achievements b { width: 100%; color: #e9bb7c; }.result-stats span, .result-achievements span { color: #dce5de; font-size: 12px; }
+
+@media (max-width: 650px) {
+  .inventory-button { top: 116px; right: 106px; width: 44px; }
+  .inventory-button span { display: none; }
+  .inventory-panel__card { padding: 17px; }.inventory-recipes { grid-template-columns: 1fr; }.inventory-materials { gap: 4px; }.inventory-materials small { display: none; }
+}

@@ -1,0 +1,85 @@
+.survivor-council, .captain-election, .campfire-scene, .sleeping-scene {
+  min-height: 100svh;
+  color: #f4eee3;
+  background: #17231f;
+}
+
+.survivor-council { display: grid; grid-template-columns: 1fr 1.15fr; align-items: end; overflow: hidden; }
+.council-circle { position: relative; width: 100%; height: 72vh; overflow: hidden; background: radial-gradient(ellipse at 50% 51%, #b89756 0 4%, #626c49 5% 42%, #33473f 70%); }
+.council-circle::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, transparent 42%, #101a16a6 100%); pointer-events: none; }
+.council-circle article { position: absolute; z-index: 2; display: grid; justify-items: center; gap: 5px; transform: translate(-50%, -50%); transition: left .35s, top .35s; }
+.council-circle article > span { max-width: 90px; overflow: hidden; padding: 3px 7px; border-radius: 10px; background: #101915bd; color: #e8eee9; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.council-circle article.is-speaking > span { background: #d88850; color: #fff; font-weight: 900; }
+.council-person { position: relative; width: 46px; height: 62px; transform: rotate(var(--look)); transition: transform .55s ease; filter: drop-shadow(0 6px 6px #0007); }
+.council-person__body { position: absolute; left: 8px; top: 25px; width: 30px; height: 37px; border-radius: 13px 13px 8px 8px; background: var(--shirt); }
+.council-person__head { position: absolute; left: 10px; top: 3px; width: 26px; height: 29px; border-radius: 48%; background: #d5a27d; box-shadow: inset 0 6px #49372c; }
+.council-person__head b { position: absolute; top: 12px; left: 6px; width: 4px; height: 6px; border-radius: 50%; background: #28231f; }.council-person__head b + b { left: 16px; }
+.council-circle article.is-speaking .council-person { animation: council-speak .5s infinite alternate; }.council-circle article.is-speaking .council-person__head { box-shadow: inset 0 6px #49372c, 0 0 0 4px #f0b16d99; }
+.council-circle__fire { position: absolute; z-index: 3; left: 50%; top: 51%; width: 54px; height: 54px; transform: translate(-50%, -50%); border-radius: 50%; background: #432d1f; box-shadow: 0 0 34px 13px #e47b384a; }
+.council-circle__fire i { position: absolute; left: 21px; top: 12px; width: 16px; height: 33px; border-radius: 50% 50% 40% 40%; background: #f1a33f; transform: rotate(-8deg); animation: fire-pulse .55s infinite alternate; }.council-circle__fire i:nth-child(2) { left: 10px; top: 21px; height: 23px; }.council-circle__fire i:nth-child(3) { left: 31px; top: 19px; height: 25px; }
+.survivor-council__dialogue { align-self: center; display: grid; gap: 18px; max-width: 680px; padding: 48px; }
+.survivor-council__dialogue > p, .captain-election header p, .captain-election--result > p, .campfire-scene header p, .sleeping-scene__report > p { color: #e6ad72; font-size: 11px; font-weight: 900; letter-spacing: 2px; }
+.survivor-council__dialogue > strong { color: #91d8dc; font-size: 21px; }
+.survivor-council__dialogue h1 { font-size: clamp(30px, 5vw, 58px); line-height: 1.1; }
+.survivor-council__dialogue button { justify-self: start; }
+.survivor-council__progress { display: flex; gap: 6px; }
+.survivor-council__progress span { width: 34px; height: 4px; background: #ffffff28; }
+.survivor-council__progress span.is-active { background: #e6ad72; }
+
+.captain-election { display: grid; align-content: center; gap: 28px; padding: 34px; background: #1d2b27; }
+.captain-election header { max-width: 760px; }
+.captain-election h1 { margin: 7px 0 10px; font-size: clamp(38px, 6vw, 70px); }
+.captain-election header > span, .captain-election--result > span { color: #bfcac3; font-size: 16px; }
+.captain-election__ballot { display: grid; grid-template-columns: repeat(4, minmax(145px, 1fr)); gap: 10px; width: min(980px, 100%); }
+.captain-election__ballot button { min-height: 104px; display: grid; grid-template-columns: 42px 1fr; grid-template-rows: 1fr 1fr; gap: 1px 10px; align-items: center; padding: 13px; border: 1px solid #ffffff20; background: #f5efe4; color: #252a27; text-align: left; }
+.captain-election__ballot button:hover:not(:disabled) { transform: translateY(-2px); background: #fff; }
+.captain-election__ballot button:disabled { background: #ffffff12; color: #98a19b; }
+.captain-election__ballot i { grid-row: 1 / 3; width: 42px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #d69b67; color: #fff; font-style: normal; }
+.captain-election__ballot span { font-size: 11px; }
+.captain-election--result { align-content: center; justify-items: start; gap: 18px; padding: 40px; }
+.captain-election__ranking { width: min(560px, 100%); }
+.captain-election__ranking div { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ffffff22; }
+.captain-election__ranking span { color: #bdc8c1; }
+
+.campfire-scene { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 20px; align-items: center; padding: 42px; background: #101817; }
+.campfire-scene header { grid-column: 1 / -1; }
+.campfire-scene h1, .sleeping-scene h1 { margin: 8px 0; font-size: clamp(38px, 6vw, 70px); }
+.campfire-scene header span { color: #bdc5be; }
+.campfire-scene__fire { position: relative; width: min(430px, 80vw); aspect-ratio: 1.3; justify-self: center; }
+.campfire-scene__log { position: absolute; left: 22%; bottom: 18%; width: 58%; height: 13%; border-radius: 8px; background: #6d4025; }
+.campfire-scene__log--left { transform: rotate(17deg); }.campfire-scene__log--right { transform: rotate(-17deg); }
+.campfire-scene__flame, .sleeping-scene__fire { position: absolute; left: 34%; bottom: 25%; width: 32%; height: 55%; border-radius: 50% 50% 45% 45%; background: #f4a33a; box-shadow: 0 0 70px 28px #ed793b66; clip-path: polygon(50% 0, 84% 42%, 100% 70%, 68% 100%, 27% 95%, 0 68%, 30% 40%); animation: fire-pulse .65s infinite alternate; }
+.campfire-scene__spark { position: absolute; left: 48%; top: 11%; width: 5px; height: 5px; border-radius: 50%; background: #ffd67e; box-shadow: 30px 20px #ffd67e, -22px 35px #f69d43; }
+.campfire-scene__actions { display: grid; gap: 12px; width: min(420px, 100%); }
+.campfire-scene__actions label { display: grid; grid-template-columns: 1fr 120px 42px; gap: 8px; align-items: center; color: #dce5df; font-size: 12px; }.campfire-scene__actions meter { width: 100%; accent-color: #e89050; }.campfire-scene__actions label b { text-align: right; }
+.campfire-move-button { touch-action: none; background: #456854; }.campfire-move-button:active { transform: scale(.98); background: #5d896d; }
+.campfire-phrase-button { border: 1px solid #ffffff30; background: #253a46; }
+.campfire-helper { position: absolute; z-index: 4; font-size: 34px; filter: drop-shadow(0 5px 5px #0008); }.campfire-helper.is-moving { animation: campfire-walk .5s infinite alternate; }.campfire-helper--0 { left: 8%; top: 28%; }.campfire-helper--1 { right: 8%; top: 28%; }.campfire-helper--2 { left: 13%; bottom: 8%; }.campfire-helper--3 { right: 13%; bottom: 8%; }.campfire-helper--4 { left: 37%; top: 2%; }.campfire-helper--5 { right: 37%; top: 2%; }.campfire-helper--6 { left: 31%; bottom: 0; }.campfire-helper--7 { right: 31%; bottom: 0; }
+.campfire-scene__actions div { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid #ffffff25; }
+.campfire-scene__sleep { background: #4e5751; }.campfire-scene.is-lit .campfire-scene__sleep { background: #c96742; }
+
+.sleeping-scene { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; min-height: 100svh; overflow: hidden; padding: 38px; background: #080e17; }
+.sleeping-scene__moon { position: absolute; top: 8%; left: 12%; width: 90px; aspect-ratio: 1; border-radius: 50%; background: #efe7c7; box-shadow: 0 0 70px #d6e6df55; }
+.sleeping-scene__camp { position: relative; height: 55vh; align-self: end; }
+.sleeping-scene__survivor { position: relative; top: 68%; display: inline-block; width: 4.3%; height: 12%; margin: .9%; border-radius: 50% 50% 8px 8px; background: #26302d; transform: rotate(8deg); }
+.sleeping-scene__fire { left: 42%; bottom: 8%; width: 12%; height: 25%; }
+.sleeping-scene__eyes { position: absolute; inset: 30% 0 auto; display: flex; justify-content: space-around; }
+.sleeping-scene__eyes i { width: 10px; height: 5px; border-radius: 50%; background: #ed6655; box-shadow: 18px 0 #ed6655, 0 0 16px #ed6655; }
+.sleeping-scene__report { z-index: 2; display: grid; gap: 15px; max-width: 620px; }
+.sleeping-scene__report > span { color: #bec9c4; font-size: 17px; line-height: 1.5; }
+.sleeping-scene__report div { display: flex; flex-wrap: wrap; gap: 9px; }
+.sleeping-scene__report div strong { padding: 10px 13px; border: 1px solid #ffffff24; }
+.sleeping-scene__report b { color: #f18f78; }
+.sleeping-scene__report button { justify-self: start; }
+@keyframes fire-pulse { from { transform: scale(.96) skewX(-2deg); } to { transform: scale(1.05) skewX(3deg); } }
+@keyframes council-speak { from { margin-top: 0; } to { margin-top: -4px; } }
+@keyframes campfire-walk { to { transform: translate(10px, -6px) rotate(5deg); } }
+
+@media (max-width: 720px) {
+  .survivor-council, .campfire-scene, .sleeping-scene { grid-template-columns: 1fr; }
+  .council-circle { height: 42vh; }.council-person { transform: scale(.8) rotate(var(--look)); }.council-circle article > span { font-size: 8px; }.survivor-council__dialogue { padding: 26px; }
+  .captain-election { align-content: start; overflow-y: auto; }.captain-election__ballot { grid-template-columns: repeat(2, minmax(130px, 1fr)); }
+  .campfire-scene { overflow-y: auto; padding: 26px; }.campfire-scene header { grid-column: auto; }.campfire-scene__fire { width: min(280px, 75vw); }
+  .campfire-scene__actions label { grid-template-columns: 1fr 85px 38px; }.campfire-helper { font-size: 25px; }
+  .sleeping-scene { overflow-y: auto; padding: 24px; }.sleeping-scene__camp { height: 38vh; }.sleeping-scene__report { padding-bottom: 30px; }
+}

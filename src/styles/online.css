@@ -1,0 +1,35 @@
+.game-lobby { overflow-y: auto; place-items: start center; }
+.game-lobby__card { width: min(680px, 100%); margin: auto; }
+.game-lobby__modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.game-lobby__modes button { border: 1px solid #ffffff26; background: #ffffff0b; }
+.game-lobby__modes button.is-active { border-color: #e8a27f; background: #d97757; }
+.game-lobby__copy { margin-top: -10px; padding: 8px; border: 1px dashed #e8a27f88; background: transparent !important; color: #f3c4aa; font-size: 12px; }
+.online-lobby-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 16px; border-top: 1px solid #ffffff1c; }
+.online-lobby-extras > div { display: grid; align-content: start; gap: 7px; padding: 12px; border-radius: 11px; background: #ffffff08; }
+.online-lobby-extras > div:last-child { grid-column: 1 / -1; }
+.online-lobby-extras h2 { color: #e8a27f; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.online-lobby-extras p { display: flex; justify-content: space-between; gap: 10px; color: #c7d2ca; font-size: 12px; }
+.online-lobby-extras p.is-done { color: #82d99a; }
+.online-lobby-extras small { color: #8fa095; }
+.reward-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.reward-list button { display: grid; gap: 3px; min-width: 0; padding: 7px 3px; border: 1px solid transparent; background: #ffffff0a; }
+.reward-list button.is-selected { border-color: #e8a27f; background: #d9775744; }
+.reward-list button:disabled { opacity: .45; }
+.reward-list span { font-size: 22px; }.reward-list small { overflow: hidden; text-overflow: ellipsis; font-size: 8px; white-space: nowrap; }
+.social-controls { position: absolute; z-index: 12; right: 20px; bottom: 70px; display: flex; gap: 5px; }
+.social-controls button { width: 42px; height: 42px; padding: 0; border: 1px solid #ffffff38; border-radius: 50%; background: #07100ddd; font-size: 20px; pointer-events: auto; }
+.social-controls button:hover { transform: translateY(-3px) scale(1.08); }
+.emote-toast { position: absolute; z-index: 14; top: 21%; left: 50%; display: grid; justify-items: center; transform: translateX(-50%); color: white; text-shadow: 0 3px 10px #000; animation: online-pop 3.5s both; pointer-events: none; }
+.emote-toast span { font-size: 70px; }.emote-toast strong { padding: 4px 9px; border-radius: 8px; background: #07100dcc; }
+.fun-event-toast { position: absolute; z-index: 13; top: 76px; left: 50%; display: flex; align-items: center; gap: 10px; width: min(400px, calc(100% - 32px)); padding: 12px 15px; transform: translateX(-50%); border: 1px solid #f5cb7970; border-radius: 12px; background: #17251ee8; color: #fff; box-shadow: 0 12px 35px #0008; animation: event-arrive .5s ease-out; pointer-events: none; }
+.fun-event-toast i { font-size: 30px; font-style: normal; }.fun-event-toast div { display: grid; gap: 2px; }.fun-event-toast span { color: #d2ded6; font-size: 12px; }
+.result-score, .result-leaders { display: grid; gap: 5px; padding: 14px; border-radius: 10px; background: #ffffff0c; }
+.result-score span, .result-leaders b { color: #e6b47d; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }.result-score strong { font-size: 26px; }.result-score small { color: #aeb9b1; }
+.result-leaders span { color: #dce4de; }.result-actions { display: flex !important; }.result-actions button.is-secondary { border: 1px solid #ffffff30; background: transparent; }
+@keyframes online-pop { 0% { opacity: 0; transform: translate(-50%, 15px) scale(.7); } 12%, 75% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -25px) scale(.9); } }
+@keyframes event-arrive { from { opacity: 0; transform: translate(-50%, -15px); } }
+@media (max-width: 650px) {
+  .game-lobby { padding: 12px; }.game-lobby__card { padding: 20px; }.online-lobby-extras { grid-template-columns: 1fr; }.online-lobby-extras > div:last-child { grid-column: auto; }
+  .social-controls { right: 12px; bottom: 12px; }.social-controls button { width: 36px; height: 36px; font-size: 17px; }.fun-event-toast { top: 54px; }
+  .result-actions { align-items: stretch; flex-direction: column; }.result-actions button { width: 100%; }
+}
